@@ -1,97 +1,127 @@
-# Osmosis
+# 🌱 Osmosis
 
-**Let your YouTube feed teach you what you actually want to learn.**
+**Turn the hours you already spend on YouTube into learning, without trying harder.**
 
-We spend hours a day on YouTube. But the thing that knows what we really care about isn't
-YouTube, it's our AI. Over hundreds of conversations you've told Claude what you're trying to
-understand, build and get better at.
+![Claude plugin](https://img.shields.io/badge/Claude-plugin-D97757)
+![YouTube](https://img.shields.io/badge/works%20with-YouTube-FF0000)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
-Osmosis connects the two. It's a Claude plugin that turns the learning goals in your
-conversations with Claude into signals for your YouTube account, so your feed starts recommending
-what you want to learn. You still open YouTube to switch off. You just end up somewhere worth
-being.
+Osmosis is a plugin for the Claude app. It learns what you want to learn from your conversations
+with Claude, then trains your YouTube account to recommend it. Every 3 days it re-plans: new
+interests come in, and topics you've already watched make way for what builds on them.
 
-## How it works
+You still open YouTube to switch off. Your feed just brings you somewhere worth being.
 
-Every 3 days Osmosis runs a short cycle in your own logged-in browser:
+---
 
-1. **Refreshes your interests.** It checks what you've been talking to Claude about. New
-   learning interests get added; ones you've dropped get paused.
-2. **Moves you up a level.** It reads your YouTube watch history. Once you've watched videos
-   covering a stage of a topic, it moves you on to the next stage, so you get what builds on what
-   you know instead of more of the same.
-3. **Seeds your feed.** It searches for the current stage of each topic, subscribes to the best
-   channels for it, and fills a private **Osmosis: Up next** playlist with 3–5 videos to watch.
-4. **Clears the noise.** It marks clear junk on your home feed as *Not interested*. Your music,
-   sports and friends stay.
-5. **Audits the feed.** It scores what share of your home feed matches your plan, so you can see
-   the change over time.
+## 💡 Why
 
-The changes are made to your Google account, so your YouTube phone app changes too.
+We spend hours on YouTube every day, and its algorithm decides what fills them. But the one
+thing that really knows what you care about isn't YouTube. It's your AI. You've told Claude what
+you're trying to understand, build and get better at, across hundreds of conversations.
 
-Osmosis never fakes watching. Real watch time is YouTube's strongest signal, so Osmosis sets up
-the playlist and you do the watching.
+Osmosis connects the two.
 
-## Install
+## ⚙️ How it works
 
-You need Claude with browser access: **Claude in Chrome** (recommended) or computer use. Be
-signed in to YouTube in that browser.
-
-In Claude Code, add this repo as a plugin marketplace and install the plugin:
-
-```
-/plugin marketplace add shalabhsingh/osmosis
+```mermaid
+flowchart LR
+    A["💬 Your chats<br/>with Claude"] --> B["🧭 Learning plan<br/>topics × stages"]
+    B --> C["🎯 Steer your<br/>YouTube feed"]
+    C --> D["📊 Audit:<br/>% of feed on-plan"]
+    D --> E["👀 Your watch<br/>history"]
+    E -->|"level up"| B
+    A -->|"interests change"| B
 ```
 
-```
-/plugin install osmosis@osmosis
-```
+Every 3 days, in your own browser, Osmosis does two things.
 
-In the Claude desktop app, add the marketplace `shalabhsingh/osmosis` from the plugins settings
-and install **osmosis**.
+**1. 🎯 Steers your feed (the main job).** YouTube decides what to recommend from the signals
+on your account. Osmosis sends it the right ones:
 
-## Use
+| Signal | What Osmosis does |
+|---|---|
+| 🔍 Searches | Searches for the stage of each topic you're on now |
+| 🔔 Subscriptions | Subscribes to the best channels for it |
+| 🚫 Not interested | Marks clear junk on your home feed (rage bait, clickbait). Your music, sports and friends stay. |
+
+**2. 📺 Fills an "Up next" playlist.** A private playlist of 3–5 videos chosen for where you are.
+Watching is YouTube's strongest signal, and Osmosis never fakes it, so this is the part you do.
+Each video you watch from it steers your feed further.
+
+Because the changes are made to your Google account, **your YouTube phone app changes too**.
+
+## 🚀 Get started
+
+1. **Install the plugin** in the Claude desktop app:
+   - Open **Customize** → **Plugins** (in Cowork, open the Cowork tab first).
+   - Click **Add** → **Add marketplace** → **Add from a repository**.
+   - Enter `shalabhsingh/osmosis`, then add the **osmosis** plugin.
+2. **Set it up** (see [✅ Get the most out of it](#-get-the-most-out-of-it) first):
+   type `/osmosis:setup`. Claude proposes a learning plan from your chats, you adjust it, and it
+   does a first run.
+3. **Put it on repeat:** create a scheduled task that runs `/osmosis:run` every 3 days.
+
+## 🕹️ Use
 
 | Command | What it does |
 |---|---|
-| `/osmosis:setup` | Builds your learning plan from your conversations with Claude, asks you to confirm it, and does a first run |
-| `/osmosis:run` | One full cycle: refresh interests, level up, seed, clear noise, audit |
-| `/osmosis:audit` | Scores your feed against the plan without changing anything |
-| `/osmosis:status` | Shows your plan, stages, score trend and everything Osmosis did for you |
+| `/osmosis:setup` | Builds your learning plan from your chats, asks you to confirm it, does a first run |
+| `/osmosis:run` | One full cycle: refresh interests → level up → steer feed → audit |
+| `/osmosis:audit` | Scores your feed against your plan, changes nothing |
+| `/osmosis:status` | Your plan, current stages, score over time, and everything Osmosis did for you |
 
-After setup, schedule `/osmosis:run` every 3 days as a scheduled task in your Claude app.
+## ✅ Get the most out of it
 
-Osmosis works best where Claude has memory or past-chat search turned on, since that's how it
-learns your interests. Without it, setup interviews you instead.
+Before your first run, check these:
 
-## Your data
+- [ ] 🧠 **Memory is on.** In Claude's settings, turn on memory and searching past chats. This is
+  how Osmosis knows your interests. Without it, setup interviews you instead.
+- [ ] 🌐 **Browser use is on.** Install **Claude in Chrome** and allow it in the Claude app.
+  Osmosis does everything in your browser.
+- [ ] ▶️ **You're signed in to YouTube** in that Chrome, with the Google account whose feed you
+  want to change.
+- [ ] 🕒 **Watch history is on** for that account. Osmosis reads it to know what you've covered.
+- [ ] 💻 **Your computer is awake** with the Claude app open when the scheduled run is due.
+- [ ] 📺 **You watch the Up next playlist** now and then. That's where the biggest change comes from.
+
+## 📈 How it grows with you
+
+| | What changes | How |
+|---|---|---|
+| 💬 **Your interests** | New topics are added, stale ones paused | A topic gets added when it comes up in 2+ separate chats. It's paused after 30 days of silence, with its progress kept. |
+| 🪜 **Your level** | You move up within each topic | Each topic is a ladder of 3–6 stages. Once your watch history covers most of a stage, you move to the next. If you're already watching ahead, it skips ahead. |
+
+Osmosis never adds sensitive subjects (health, money, relationships, politics, religion) on its
+own, and you can list topics it must never add.
+
+## 🔒 Your data and safety
 
 Osmosis keeps two plain files in `~/.osmosis/`:
 
-- `plan.md`: your topics, the stages of each, channels, topics to avoid and settings. Edit it
-  freely.
-- `log.md`: every run, with every action Osmosis took on YouTube (searches, subscriptions,
-  playlist, items marked not interested), so you can see and undo anything.
+- 📝 `plan.md`: your topics, stages, channels and settings. Edit it any time.
+- 📒 `log.md`: every run and every action taken on YouTube, so you can see and undo anything.
 
-Only topic names go into these files, never your conversations. Osmosis never asks for your
-password, never comments or posts, and never unsubscribes you from channels you chose. Watch
-history cleanup is off unless you turn it on.
+- ✅ Only topic names are saved, never your conversations.
+- ✅ Runs in your own signed-in browser. It never asks for your password.
+- ✅ Never comments, posts, likes, or unsubscribes you from channels you chose.
+- ✅ Removing videos from your watch history is off unless you turn it on.
+- ✅ Stops at once if YouTube shows a captcha or a sign-in prompt.
 
-## Cost
+## 💸 Cost
 
-Each run drives a real browser, which uses a fair number of tokens. A run every 3 days keeps
-that reasonable. If you want to spend fewer tokens, a YouTube Data API connector is on the
-roadmap. It will handle searches, subscriptions and playlists directly, with browser
-sessions kept only for what the API can't do (reading your home feed, *Not interested*,
-watch history).
+Each run drives a real browser, which uses a fair number of tokens. Running every 3 days keeps
+that reasonable. To cut it further, a YouTube Data API connector is on the roadmap: it handles
+searches, subscriptions and playlists directly, and the browser is used only for what the API
+can't do (reading your feed, *Not interested*, watch history).
 
-## Roadmap
+## 🗺️ Roadmap
 
-- [x] v0: YouTube plugin (setup, run, audit, status) using Claude in Chrome
+- [x] YouTube plugin: setup, run, audit, status
 - [ ] YouTube Data API connector to cut token use
-- [ ] Shareable "seed packs": ready-made learning plans for common goals
+- [ ] 🎁 Shareable seed packs: ready-made plans for common goals
 - [ ] More platforms
 
-## License
+## 📄 License
 
-MIT
+[MIT](LICENSE)
