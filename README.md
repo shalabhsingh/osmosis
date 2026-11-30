@@ -53,14 +53,16 @@ Because the changes are made to your Google account, **your YouTube phone app ch
 
 ## 🚀 Get started
 
-1. **Install the plugin** in the Claude desktop app:
-   - Open **Customize** → **Plugins** (in Cowork, open the Cowork tab first).
+1. **Add the Osmosis marketplace** in the Claude desktop app:
+   - Open the **Cowork** tab, then **Customize** → **Plugins**.
    - Click **Add** → **Add marketplace** → **Add from a repository**.
-   - Enter `shalabhsingh/osmosis`, then add the **osmosis** plugin.
-2. **Set it up** (see [✅ Get the most out of it](#-get-the-most-out-of-it) first):
+   - Enter `shalabhsingh/osmosis`.
+2. **Add the plugin:** in **Plugins**, find **osmosis** and click **Add**. It now shows under
+   **Your plugins**. Make sure it's turned on there.
+3. **Set it up** (see [✅ Get the most out of it](#-get-the-most-out-of-it) first):
    type `/osmosis:setup`. Claude proposes a learning plan from your chats, you adjust it, and it
    does a first run.
-3. **Put it on repeat:** create a scheduled task that runs `/osmosis:run` every 3 days.
+4. **Put it on repeat:** create a scheduled task that runs `/osmosis:run` every 3 days.
 
 ## 🕹️ Use
 
