@@ -81,7 +81,9 @@ You can also just say what you want, like `/osmosis check my feed`.
 Tell Claude how you want Osmosis to behave, in your own words, any time:
 
 > "Osmosis: never mark anything as Not interested."
+>
 > "Don't subscribe me to channels, just use the playlist."
+>
 > "No videos longer than 30 minutes in my playlist."
 
 Osmosis saves each one under **My rules** in your plan, confirms it in one line, and follows it
