@@ -1,6 +1,6 @@
 ---
 name: osmosis
-description: Steers the user's YouTube recommendations toward what they want to learn. Use when the user types /osmosis, mentions Osmosis, a scheduled task asks for an Osmosis run, or the user asks to train, tune, fix, audit or steer their YouTube feed or recommendations toward learning goals.
+description: Steers the user's YouTube recommendations toward what they want to learn. Use when the user types /osmosis, mentions Osmosis, tells Claude how Osmosis should behave, a scheduled task asks for an Osmosis run, or the user asks to train, tune, fix, audit or steer their YouTube feed or recommendations toward learning goals.
 ---
 
 # Osmosis
@@ -34,12 +34,32 @@ flow directly.
   - **Run now** → [Full run](#full-run). Put this first if the last run was 3 or more days ago.
   - **Check my feed** → [Audit only](#audit-only)
   - **Show my plan and what you did** → [Status](#status) (includes the files)
-  - **Change my plan** → [Edit plan](#edit-plan)
+  - **Change my plan or rules** → [Edit plan](#edit-plan)
   - **Run it every 3 days** → [Schedule](#schedule). Offer this only if no schedule is
     recorded in the plan.
 
 Offer choices with your tool for asking the user questions if you have one; otherwise as a short
 numbered list. Never more than five choices.
+
+## The user's rules
+
+The plan has a `My rules` section: instructions the user gave in their own words, such as "never
+mark anything Not interested", "don't subscribe to channels, just use the playlist", "no videos
+over 30 minutes", "skip cooking on weekdays". These are how the user customizes Osmosis.
+
+- **Read them first.** At the start of every flow, read `My rules` and the settings. They
+  override every default in this skill, except [Rules that always apply](#rules-that-always-apply),
+  which a user rule can make stricter but never looser.
+- **Capture new ones as they come.** Whenever the user says how Osmosis should behave, at any
+  point in a chat, save it to `My rules` in their words, with the date, and confirm in one line
+  ("Saved: never mark videos Not interested."). If it maps to a setting (for example
+  `not_interested: off`), change the setting too. If it conflicts with an existing rule, ask
+  which one wins and remove the other.
+- **Ask when unclear.** If a rule could mean two things, ask one short question before saving it.
+- **Follow them in unattended runs too**, and when a rule stops you from doing a step, write
+  "skipped: your rule <rule>" in the log rather than leaving it out silently.
+- If a rule asks for something that breaks [Rules that always apply](#rules-that-always-apply),
+  explain why Osmosis won't do it and don't save it.
 
 ## State files
 
@@ -103,8 +123,9 @@ Browser work is the expensive part of a run, so keep it within the per-run budge
    like and roughly what they already know, so the ladder starts at the right stage.
 4. Build a ladder of 3 to 6 stages per topic with concepts and search phrases.
 5. Settings, with these defaults (show them, change only what the user wants): run every 3 days;
-   subscribe to good channels: on; watch-history cleanup: off; topics to avoid; topics Osmosis
-   must never add.
+   subscribe to good channels: on; mark junk Not interested: on; watch-history cleanup: off;
+   topics to avoid; topics Osmosis must never add. Then ask if they want any rules of their own,
+   and mention they can add rules any time just by telling Claude.
 6. Choose the [data folder](#state-files), write `plan.md` from the template and create an empty
    `log.md`.
 7. **First run:** steps 3 to 5 of the [run cycle](#the-run-cycle). The first audit is the baseline.
@@ -131,8 +152,9 @@ due. Then [share the files](#sharing-the-files) so the user can keep, edit or un
 
 ## Edit plan
 
-Ask what to change (add, pause or drop a topic, move a stage, avoid list, settings). Make the
-change in `plan.md` and confirm it in one line.
+Ask what to change (add, pause or drop a topic, move a stage, avoid list, settings, or a rule in
+their own words). Make the change in `plan.md`, following [The user's rules](#the-users-rules)
+for anything rule-shaped, and confirm it in one line.
 
 ## Schedule
 
@@ -213,7 +235,8 @@ user has not watched. The up-next playlist is how real watch time happens: the u
 
 ### 4. Clear the noise
 
-Only on the home feed (`https://www.youtube.com/`), within budget:
+Skip this step if `not_interested` is off. Otherwise, only on the home feed
+(`https://www.youtube.com/`), within budget:
 
 - **Not interested** on recommendations that are clearly off-plan junk (rage bait, gossip,
   clickbait compilations, things on the plan's avoid list).

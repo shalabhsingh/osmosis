@@ -72,9 +72,21 @@ sense next.
 | When | You'll be offered |
 |---|---|
 | 🆕 First time | **Start**: build your plan from your chats and do a first run |
-| 🔁 Plan in place | **Run now** · **Check my feed** · **Show my plan and what you did** · **Change my plan** · **Run it every 3 days** |
+| 🔁 Plan in place | **Run now** · **Check my feed** · **Show my plan and what you did** · **Change my plan or rules** · **Run it every 3 days** |
 
 You can also just say what you want, like `/osmosis check my feed`.
+
+## 🛠️ Make it yours
+
+Tell Claude how you want Osmosis to behave, in your own words, any time:
+
+> "Osmosis: never mark anything as Not interested."
+> "Don't subscribe me to channels, just use the playlist."
+> "No videos longer than 30 minutes in my playlist."
+
+Osmosis saves each one under **My rules** in your plan, confirms it in one line, and follows it
+on every run, scheduled ones included. Your rules win over its defaults. You can also edit them
+straight in `plan.md`. The only things a rule can't change are the safety rules below.
 
 ## ✅ Get the most out of it
 

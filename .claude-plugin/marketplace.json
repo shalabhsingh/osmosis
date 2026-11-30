@@ -11,7 +11,7 @@
       "name": "osmosis",
       "source": "./plugins/osmosis",
       "description": "Steers your YouTube recommendations toward what you want to learn, using what Claude knows about your interests. Re-plans every 3 days as your interests change and as you master topics.",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "category": "productivity",
       "keywords": ["youtube", "learning", "recommendations", "focus", "algorithm"]
     }

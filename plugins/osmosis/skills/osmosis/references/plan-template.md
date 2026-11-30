@@ -9,6 +9,7 @@ Last run: never
 - run_every_days: 3
 - schedule: none
 - subscribe: on
+- not_interested: on
 - history_cleanup: off
 - playlist_name: Osmosis: Up next
 - budget per run:
@@ -16,6 +17,13 @@ Last run: never
   - subscriptions: 3
   - not_interested: 15
   - history_removals: 10
+
+## My rules
+
+<!-- Your own instructions, in your words. They override Osmosis's defaults. Add them here, or
+just tell Claude, e.g. "never mark anything Not interested". -->
+
+- YYYY-MM-DD: <rule>
 
 ## Active topics
 
