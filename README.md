@@ -59,19 +59,22 @@ Because the changes are made to your Google account, **your YouTube phone app ch
    - Enter `shalabhsingh/osmosis`.
 2. **Add the plugin:** in **Plugins**, find **osmosis** and click **Add**. It now shows under
    **Your plugins**. Make sure it's turned on there.
-3. **Set it up** (see [✅ Get the most out of it](#-get-the-most-out-of-it) first):
-   type `/osmosis:setup`. Claude proposes a learning plan from your chats, you adjust it, and it
-   does a first run.
-4. **Put it on repeat:** create a scheduled task that runs `/osmosis:run` every 3 days.
+3. **Start:** check [✅ Get the most out of it](#-get-the-most-out-of-it), then type `/osmosis` in
+   a Cowork chat and pick **Start**. Claude proposes a learning plan from your chats, you adjust
+   it, and it does a first run.
+4. **Put it on repeat:** pick **Run it every 3 days** when Osmosis offers it.
 
 ## 🕹️ Use
 
-| Command | What it does |
+There's one command to remember: **`/osmosis`**. It looks at where you are and offers what makes
+sense next.
+
+| When | You'll be offered |
 |---|---|
-| `/osmosis:setup` | Builds your learning plan from your chats, asks you to confirm it, does a first run |
-| `/osmosis:run` | One full cycle: refresh interests → level up → steer feed → audit |
-| `/osmosis:audit` | Scores your feed against your plan, changes nothing |
-| `/osmosis:status` | Your plan, current stages, score over time, and everything Osmosis did for you |
+| 🆕 First time | **Start**: build your plan from your chats and do a first run |
+| 🔁 Plan in place | **Run now** · **Check my feed** · **Show my plan and what you did** · **Change my plan** · **Run it every 3 days** |
+
+You can also just say what you want, like `/osmosis check my feed`.
 
 ## ✅ Get the most out of it
 

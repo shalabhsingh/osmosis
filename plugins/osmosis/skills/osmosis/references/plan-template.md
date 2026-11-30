@@ -6,6 +6,7 @@ Last run: never
 ## Settings
 
 - run_every_days: 3
+- schedule: none
 - subscribe: on
 - history_cleanup: off
 - playlist_name: Osmosis: Up next

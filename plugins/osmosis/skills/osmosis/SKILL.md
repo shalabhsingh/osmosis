@@ -1,6 +1,6 @@
 ---
 name: osmosis
-description: Steers the user's YouTube recommendations toward what they want to learn. Use when the user runs an /osmosis command, asks to set up, run, audit or review Osmosis, or asks to train, tune, fix or steer their YouTube feed or recommendations toward learning goals.
+description: Steers the user's YouTube recommendations toward what they want to learn. Use when the user types /osmosis, mentions Osmosis, a scheduled task asks for an Osmosis run, or the user asks to train, tune, fix, audit or steer their YouTube feed or recommendations toward learning goals.
 ---
 
 # Osmosis
@@ -11,6 +11,35 @@ Every run it re-plans: interests drift, and topics the user has already watched 
 the next step up.
 
 The changes are made to the user's Google account, so they also show on the YouTube phone app.
+
+`/osmosis` is the only thing the user needs to remember. Everything else is offered as a choice.
+
+## Entry point: what to do when invoked
+
+First, decide which case you are in.
+
+**A. Unattended run.** The request comes from a scheduled task, or says to run Osmosis without
+asking questions. Do a [full run](#full-run) without asking anything, then stop.
+
+**B. The user named what they want** (for example "/osmosis run now", "check my feed"). Do that
+flow directly.
+
+**C. Otherwise, read the state and offer choices.** Look for `plan.md` in the data folder.
+
+- **No plan yet.** In one or two sentences, say what Osmosis does. Offer:
+  - **Start**: build my learning plan and do a first run → [Setup](#setup)
+  - **How does it work?**: explain briefly, then offer Start again
+- **Plan exists.** Show a three-line status: active topics with their stage, the latest feed score
+  and its change, and when the last run was. Then offer, putting the most useful first:
+  - **Run now** → [Full run](#full-run). Put this first if the last run was 3 or more days ago.
+  - **Check my feed** → [Audit only](#audit-only)
+  - **Show my plan and what you did** → [Status](#status)
+  - **Change my plan** → [Edit plan](#edit-plan)
+  - **Run it every 3 days** → [Schedule](#schedule). Offer this only if no schedule is
+    recorded in the plan.
+
+Offer choices with your tool for asking the user questions if you have one; otherwise as a short
+numbered list. Never more than five choices.
 
 ## State files
 
@@ -25,9 +54,6 @@ sandboxed workspace), use `./osmosis-data/` in the current working folder instea
 Start a new `plan.md` from [references/plan-template.md](references/plan-template.md). Each run
 appends one entry to `log.md` in the format of [references/log-template.md](references/log-template.md).
 
-If `plan.md` does not exist when any command other than setup runs, stop and tell the user to run
-`/osmosis:setup` first.
-
 ## Browser access
 
 All YouTube work happens in the user's own logged-in browser. Never ask for or type a password.
@@ -41,10 +67,63 @@ All YouTube work happens in the user's own logged-in browser. Never ask for or t
 Read pages as text where the tool allows it; take screenshots only when text reading fails.
 Browser work is the expensive part of a run, so keep it within the per-run budget in `plan.md`.
 
+## Setup
+
+1. If a plan already exists, show a short summary and ask whether to update it or start over. Do
+   not overwrite it without a yes.
+2. **Draft interests.** Use whatever conversation memory you have (memory, past-chat search,
+   project knowledge, this conversation). Propose 2 to 4 learning topics, each with a one-line
+   reason tied to what the user has said. If you have no conversation memory, say so and
+   interview the user instead: what they keep wanting to understand, build or get better at.
+3. Let the user pick and edit. Then, in one combined question, ask for each topic what "done" looks
+   like and roughly what they already know, so the ladder starts at the right stage.
+4. Build a ladder of 3 to 6 stages per topic with concepts and search phrases.
+5. Settings, with these defaults (show them, change only what the user wants): run every 3 days;
+   subscribe to good channels: on; watch-history cleanup: off; topics to avoid; topics Osmosis
+   must never add.
+6. Write `plan.md` from the template and create an empty `log.md`.
+7. **First run:** steps 3 to 5 of the [run cycle](#the-run-cycle). The first audit is the baseline.
+8. Summarize, then offer [Schedule](#schedule).
+
+## Full run
+
+All five steps of the [run cycle](#the-run-cycle), then [finish the run](#finishing-a-run).
+
+In an unattended run, do not ask anything: apply plan changes, record them in the log, and leave
+anything uncertain for the next run the user is present for.
+
+## Audit only
+
+Step 5 of the run cycle only. Do not search, subscribe, mark anything or change the plan. Append a
+log entry marked `(audit only)`, and show the score, the change since last time, and a few
+examples of on-plan and off-plan items.
+
+## Status
+
+Read `plan.md` and `log.md`; do not open YouTube. Show briefly: active topics with their stage and
+the concepts left in it, the feed score over time, what the last run did, when the next run is
+due, and where the two files are so the user can edit or undo things.
+
+## Edit plan
+
+Ask what to change (add, pause or drop a topic, move a stage, avoid list, settings). Make the
+change in `plan.md` and confirm it in one line.
+
+## Schedule
+
+If you can create scheduled tasks, create one that runs every 3 days (or the plan's
+`run_every_days`) with this prompt:
+
+> Run Osmosis: do a full unattended run of my YouTube learning plan.
+
+Otherwise tell the user to create a scheduled task with that prompt in their Claude app. Either
+way, record the schedule in the plan's settings (`schedule: every N days, created YYYY-MM-DD`).
+Remind the user that scheduled runs need the computer awake, the Claude app open and Chrome
+signed in to YouTube.
+
 ## The run cycle
 
-A full run (`/osmosis:run`, or a scheduled run) does these five steps in order. Steps 1 and 2
-change the plan; steps 3 to 5 touch YouTube.
+Steps 1 and 2 change the plan; steps 3 to 5 touch YouTube.
 
 ### 1. Refresh interests from conversations
 
@@ -64,8 +143,8 @@ Goal: notice when what the user cares about has changed.
 - Record only **topic names** and one-line reasons in the plan and log. Never copy conversation
   text into either file.
 
-In a scheduled run there is nobody to ask, so make these changes and list them in the log. In an
-interactive run, show the proposed changes and ask before saving.
+In an unattended run, make these changes and list them in the log. Otherwise, show the proposed
+changes and ask before saving.
 
 ### 2. Progress along the ladders
 
@@ -79,8 +158,8 @@ Goal: stop recommending what the user already knows; move them to what builds on
   covered when the user watched at least one substantial video on it (not a Short, not under
   about 4 minutes).
 - Advance a topic to its next stage when most of the current stage's concepts are covered.
-  Watching is not understanding: in an interactive run, ask one quick check question before
-  advancing; in a scheduled run, advance and note it in the log so the user can undo it.
+  Watching is not understanding: if the user is present, ask one quick check question before
+  advancing; in an unattended run, advance and note it in the log so the user can undo it.
 - Also look for watched videos that are **ahead** of the current stage. Two or more advanced
   videos on a topic mean the ladder starts too low: skip ahead.
 - When a topic reaches its last stage, extend the ladder with a new stage that builds on it, or
