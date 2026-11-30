@@ -146,6 +146,13 @@ can't do (reading your feed, *Not interested*, watch history).
 - [ ] 🎁 Shareable seed packs: ready-made plans for common goals
 - [ ] More platforms
 
+## 👋 Contact
+
+Ideas, feedback or bugs? Get in touch with Shalabh:
+
+- 🐦 X: [@shalabh__singh](https://x.com/shalabh__singh)
+- ✉️ Email: [shalabhsingh95@gmail.com](mailto:shalabhsingh95@gmail.com)
+
 ## 📄 License
 
 [MIT](LICENSE)
