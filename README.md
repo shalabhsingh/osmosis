@@ -87,7 +87,10 @@ Before your first run, check these:
 - [ ] ▶️ **You're signed in to YouTube** in that Chrome, with the Google account whose feed you
   want to change.
 - [ ] 🕒 **Watch history is on** for that account. Osmosis reads it to know what you've covered.
-- [ ] 💻 **Your computer is awake** with the Claude app open when the scheduled run is due.
+- [ ] 📁 **Give Osmosis a folder** on your computer, like `Documents/Osmosis`, so you can open
+  your plan and every scheduled run can find it.
+- [ ] 💻 **Your computer is awake** with the Claude app open when the scheduled run is due. If it
+  was asleep, the run catches up the next time you open it (within 7 days).
 - [ ] 📺 **You watch the Up next playlist** now and then. That's where the biggest change comes from.
 
 ## 📈 How it grows with you
@@ -102,7 +105,9 @@ own, and you can list topics it must never add.
 
 ## 🔒 Your data and safety
 
-Osmosis keeps two plain files in `~/.osmosis/`:
+Osmosis keeps two plain files in an `Osmosis` folder on your computer (it asks where, and
+suggests `Documents/Osmosis`). It also sends them to you after setup and after each run you're
+there for, so you always have a copy:
 
 - 📝 `plan.md`: your topics, stages, channels and settings. Edit it any time.
 - 📒 `log.md`: every run and every action taken on YouTube, so you can see and undo anything.

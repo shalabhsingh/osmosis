@@ -33,7 +33,7 @@ flow directly.
   and its change, and when the last run was. Then offer, putting the most useful first:
   - **Run now** → [Full run](#full-run). Put this first if the last run was 3 or more days ago.
   - **Check my feed** → [Audit only](#audit-only)
-  - **Show my plan and what you did** → [Status](#status)
+  - **Show my plan and what you did** → [Status](#status) (includes the files)
   - **Change my plan** → [Edit plan](#edit-plan)
   - **Run it every 3 days** → [Schedule](#schedule). Offer this only if no schedule is
     recorded in the plan.
@@ -43,8 +43,19 @@ numbered list. Never more than five choices.
 
 ## State files
 
-All state lives in one data folder. Use `~/.osmosis/`. If it is not writable (for example in a
-sandboxed workspace), use `./osmosis-data/` in the current working folder instead, and say so.
+All state lives in one **data folder** that the user can open themselves and that every later run,
+including scheduled ones, can reach:
+
+1. If the plan's settings record a `data_folder` and it is reachable, use it.
+2. Otherwise use an `Osmosis/` subfolder of a folder on the user's own computer that this chat
+   can write to (for example the folder selected for this chat or task, or `~/Documents`).
+3. If the only writable place is a private session workspace the user cannot browse, tell the user
+   before saving anything: their plan would be invisible to them and might not be there for the
+   next run. Ask them to give this chat access to a folder on their computer (suggest
+   `Documents/Osmosis`). If they decline, save to the workspace and
+   [share the files](#sharing-the-files) after every change.
+
+Record the folder's path as `data_folder` in the plan's settings, and tell the user where it is.
 
 | File | What it holds | Who edits it |
 |---|---|---|
@@ -53,6 +64,19 @@ sandboxed workspace), use `./osmosis-data/` in the current working folder instea
 
 Start a new `plan.md` from [references/plan-template.md](references/plan-template.md). Each run
 appends one entry to `log.md` in the format of [references/log-template.md](references/log-template.md).
+
+### Sharing the files
+
+The user must always be able to see and keep their plan and log. After setup, after every run
+the user is present for, and whenever they ask for their files:
+
+- If the files are in a folder on the user's computer, give the full path to each.
+- If they are in a private workspace, or the user asks to download them, send `plan.md` and
+  `log.md` to the user as files with your tool for sharing files, if you have one. Otherwise show
+  `plan.md` in full and the latest `log.md` entry in the chat.
+
+In an unattended run, include the path (or the files, if they are in a private workspace) in the
+run's final message so the user finds them in the run's chat.
 
 ## Browser access
 
@@ -81,9 +105,10 @@ Browser work is the expensive part of a run, so keep it within the per-run budge
 5. Settings, with these defaults (show them, change only what the user wants): run every 3 days;
    subscribe to good channels: on; watch-history cleanup: off; topics to avoid; topics Osmosis
    must never add.
-6. Write `plan.md` from the template and create an empty `log.md`.
+6. Choose the [data folder](#state-files), write `plan.md` from the template and create an empty
+   `log.md`.
 7. **First run:** steps 3 to 5 of the [run cycle](#the-run-cycle). The first audit is the baseline.
-8. Summarize, then offer [Schedule](#schedule).
+8. Summarize, [share the files](#sharing-the-files), then offer [Schedule](#schedule).
 
 ## Full run
 
@@ -102,7 +127,7 @@ examples of on-plan and off-plan items.
 
 Read `plan.md` and `log.md`; do not open YouTube. Show briefly: active topics with their stage and
 the concepts left in it, the feed score over time, what the last run did, when the next run is
-due, and where the two files are so the user can edit or undo things.
+due. Then [share the files](#sharing-the-files) so the user can keep, edit or undo things.
 
 ## Edit plan
 
@@ -114,9 +139,11 @@ change in `plan.md` and confirm it in one line.
 If you can create scheduled tasks, create one that runs every 3 days (or the plan's
 `run_every_days`) with this prompt:
 
-> Run Osmosis: do a full unattended run of my YouTube learning plan.
+> Run Osmosis: do a full unattended run of my YouTube learning plan. My plan is in <data_folder>.
 
-Otherwise tell the user to create a scheduled task with that prompt in their Claude app. Either
+Fill in the real `data_folder` path, and give the task access to that same folder, so the
+scheduled run finds the plan. Otherwise tell the user to create a scheduled task with that prompt,
+and that folder, in their Claude app. Either
 way, record the schedule in the plan's settings (`schedule: every N days, created YYYY-MM-DD`).
 Remind the user that scheduled runs need the computer awake, the Claude app open and Chrome
 signed in to YouTube.
@@ -213,7 +240,7 @@ Goal: measure whether this is working.
 Append one entry to `log.md`: date, plan changes, every YouTube action (search phrases, channels
 subscribed, playlist contents, items marked not interested, history removals), the feed score,
 and anything that failed. Then give the user a short summary: score and change, stage changes,
-and what to watch next (the up-next playlist).
+and what to watch next (the up-next playlist). End by [sharing the files](#sharing-the-files).
 
 ## Rules that always apply
 

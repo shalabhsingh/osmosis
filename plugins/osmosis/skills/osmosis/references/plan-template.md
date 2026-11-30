@@ -5,6 +5,7 @@ Last run: never
 
 ## Settings
 
+- data_folder: <full path to the folder holding this file>
 - run_every_days: 3
 - schedule: none
 - subscribe: on
