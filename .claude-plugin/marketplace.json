@@ -1,0 +1,19 @@
+{
+  "name": "osmosis",
+  "owner": {
+    "name": "shalabhsingh"
+  },
+  "metadata": {
+    "description": "Turn what you talk to Claude about into what YouTube recommends to you."
+  },
+  "plugins": [
+    {
+      "name": "osmosis",
+      "source": "./plugins/osmosis",
+      "description": "Steers your YouTube recommendations toward what you want to learn, using what Claude knows about your interests. Re-plans every 3 days as your interests change and as you master topics.",
+      "version": "0.1.0",
+      "category": "productivity",
+      "keywords": ["youtube", "learning", "recommendations", "focus", "algorithm"]
+    }
+  ]
+}
